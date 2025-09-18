@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agn Kids Play School - Where Learning Begins with Fun</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka+One&display=swap');
+        
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #292F36;
+            --light: #F7FFF7;
+        }
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background-color: #f9f9f9;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--dark);
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            padding-bottom: 8rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card {
+            transition: all 0.3s;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-card {
+            border: 3px dashed var(--secondary);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .program-card:hover {
+            border-style: solid;
+            transform: scale(1.05);
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+            padding-top: 6rem;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 5px;
+            bottom: -10px;
+            left: 25%;
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            transition: all 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="mr-4">
+                        <img src="https://via.placeholder.com/50x50" alt="Agn Kids Logo" class="h-12 w-12 rounded-full">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-indigo-600">Agn Kids</h1>
+                        <p class="text-xs text-gray-500">Play School</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-indigo-600 font-medium">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-indigo-600 transition">About</a>
+                    <a href="#services" class="text-gray-600 hover:text-indigo-600 transition">Services</a>
+                    <a href="#programs" class="text-gray-600 hover:text-indigo-600 transition">Programs</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-indigo-600 transition">Gallery</a>
+                    <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition">Contact</a>
+                    <a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-full hover:bg-indigo-700 transition">Enroll Now</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button class="text-gray-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero pt-32 pb-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">Welcome to Agn Kids Play School</h1>
+                    <p class="text-xl mb-8">Where learning begins with fun, creativity, and care. We nurture young minds to grow, explore, and discover the world around them.</p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="btn-primary px-8 py-3 rounded-full font-bold text-lg">Enroll Now</a>
+                        <a href="#about" class="bg-white text-indigo-600 px-8 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition">Learn More</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <img src="https://via.placeholder.com/500x400" alt="Happy Kids" class="rounded-3xl shadow-xl floating">
+                    <div class="absolute -bottom-10 -left-10 bg-yellow-300 p-4 rounded-full shadow-lg bounce">
+                        <i class="fas fa-star text-3xl text-yellow-600"></i>
+                    </div>
+                    <div class="absolute -top-10 -right-10 bg-pink-300 p-4 rounded-full shadow-lg bounce" style="animation-delay: 0.5s;">
+                        <i class="fas fa-heart text-3xl text-pink-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4">About Our Play School</h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Discover what makes Agn Kids Play School special</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://via.placeholder.com/500x400" alt="About Us" class="rounded-3xl shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h3 class="text-2xl font-bold mb-6">Our Story & Philosophy</h3>
+                    <p class="text-gray-600 mb-6">Founded in 2010, Agn Kids Play School has been a trusted name in early childhood education. We believe that every child is unique and deserves a nurturing environment that fosters their natural curiosity and love for learning.</p>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-indigo-100 p-2 rounded-full mr-4">
+                                <i class="fas fa-child text-indigo-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Child-Centered Approach</h4>
+                                <p class="text-gray-600">We focus on the individual needs and interests of each child.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-4">
+                            <div class="bg-green-100 p-2 rounded-full mr-4">
+                                <i class="fas fa-leaf text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Safe & Nurturing Environment</h4>
+                                <p class="text-gray-600">Our facilities are designed to be safe, welcoming, and stimulating.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-yellow-100 p-2 rounded-full mr-4">
+                                <i class="fas fa-graduation-cap text-yellow-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Qualified Educators</h4>
+                                <p class="text-gray-600">Our teachers are trained in early childhood development and education.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#programs" class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700 transition">Our Programs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4">Our Services</h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Comprehensive care and education for your little ones</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card bg-white p-8 rounded-lg">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-baby text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Day Care</h3>
+                    <p class="text-gray-600 mb-4">Safe and nurturing environment for infants and toddlers with age-appropriate activities and care.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Full-time and part-time options</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Nutritious meals provided</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Regular progress reports</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-lg">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-puzzle-piece text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Play Group</h3>
+                    <p class="text-gray-600 mb-4">Interactive play-based learning to develop social skills and early cognitive abilities.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Small group sizes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Structured play activities</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Outdoor play area</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-lg">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-book-open text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Pre-Kindergarten</h3>
+                    <p class="text-gray-600 mb-4">Preparation for formal schooling with focus on literacy, numeracy, and social skills.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Phonics and early reading</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Basic math concepts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Science exploration</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-lg">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Creative Arts</h3>
+                    <p class="text-gray-600 mb-4">Exploring creativity through music, dance, art, and drama activities.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Music and movement</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Art and craft sessions</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Drama and storytelling</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-lg">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-utensils text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Nutrition Program</h3>
+                    <p class="text-gray-600 mb-4">Healthy meals and snacks planned by nutritionists to support growing bodies and minds.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Balanced meals</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Allergy-aware kitchen</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Nutrition education</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-lg">
+                    <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-bus text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Transportation</h3>
+                    <p class="text-gray-600 mb-4">Safe and reliable transportation service with trained attendants.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>GPS-tracked vehicles</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Child safety seats</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span>Flexible pickup/drop-off</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4">Our Programs</h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Age-appropriate learning experiences designed for developmental stages</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="program-card p-6 bg-white text-center">
+                    <div class="bg-pink-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-baby-carriage text-pink-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Tiny Tots</h3>
+                    <p class="text-gray-600 mb-4">6 months - 1.5 years</p>
+                    <p class="text-gray-600 mb-4">Sensory play and motor skill development for our youngest learners.</p>
+                    <div class="text-pink-600 font-medium">9:00 AM - 12:00 PM</div>
+                </div>
+                
+                <div class="program-card p-6 bg-white text-center">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cubes text-blue-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Explorers</h3>
+                    <p class="text-gray-600 mb-4">1.5 - 2.5 years</p>
+                    <p class="text-gray-600 mb-4">Interactive play and early language development activities.</p>
+                    <div class="text-blue-600 font-medium">9:00 AM - 12:30 PM</div>
+                </div>
+                
+                <div class="program-card p-6 bg-white text-center">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-puzzle-piece text-green-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Discoverers</h3>
+                    <p class="text-gray-600 mb-4">2.5 - 3.5 years</p>
+                    <p class="text-gray-600 mb-4">Structured play and introduction to basic concepts.</p>
+                    <div class="text-green-600 font-medium">9:00 AM - 1:00 PM</div>
+                </div>
+                
+                <div class="program-card p-6 bg-white text-center">
+                    <div class="bg-yellow-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-yellow-600 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Pre-K Scholars</h3>
+                    <p class="text-gray-600 mb-4">3.5 - 5 years</p>
+                    <p class="text-gray-600 mb-4">School readiness program focusing on literacy and numeracy.</p>
+                    <div class="text-yellow-600 font-medium">9:00 AM - 2:00 PM</div>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-indigo-50 rounded-2xl p-8 md:p-12">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0">
+                        <h3 class="text-2xl font-bold mb-4">Summer Camp Program</h3>
+                        <p class="text-gray-600 mb-6">Our special summer program keeps kids engaged with fun activities, field trips, and themed weeks throughout the summer break.</p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-3"></i>
+                                <span>Weekly themes (Science, Art, Nature, etc.)</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-3"></i>
+                                <span>Water play days</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-3"></i>
+                                <span>Educational field trips</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check-circle text-indigo-600 mr-3"></i>
+                                <span>Special guest visitors</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700 transition">Register Now</a>
+                    </div>
+                    <div class="md:w-1/2 md:pl-8">
+                        <img src="https://via.placeholder.com/500x300" alt="Summer Camp" class="rounded-xl shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4">Our Gallery</h2>
+                <p class="max-w-2xl mx-auto text-gray-600">Moments of joy, learning, and discovery at Agn Kids</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x300" alt="Classroom Activity" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x300" alt="Outdoor Play" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x300" alt="Art Class" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/300x>
+</html>
